@@ -16,7 +16,7 @@ import type { Equal, Expect } from '~/types'
  * isInstanceofElement(event.target, HTMLInputElement) && event.target.value
  * ```
  */
-/*#__NO_SIDE_EFFECTS__*/
+/* @__NO_SIDE_EFFECTS__ */
 export function isInstanceofElement<T extends typeof Element | typeof Node>(
   target: EventTarget | Node | null | undefined,
   instance: T,

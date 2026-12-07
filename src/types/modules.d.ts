@@ -47,6 +47,13 @@ declare module 'i18next' {
   }
 }
 
+declare module 'csstype' {
+  interface Properties {
+    // Chrome 150+
+    textFit?: string
+  }
+}
+
 declare global {}
 
 export {}

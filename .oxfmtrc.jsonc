@@ -14,12 +14,10 @@
     "dist",
     "public",
     // Files
-    "**/*.css",
     "**/*.html",
     "**/*.json",
     "**/*.jsonc",
     "**/*.md",
-    "**/*.scss",
     "**/*.vue",
     "**/*.yml",
     // Project files

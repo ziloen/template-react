@@ -3,20 +3,25 @@ import { useRef } from 'react'
 import type { Equal, Expect } from '~/types'
 
 /**
- * Replace `useCallback`. It always returns the same function reference, and the internal logic always calls the latest fn.
+ * Replaces `useCallback` and `useEffectEvent`.
+ *
+ * The returned function reference never changes, and calling it always invokes the latest `fn`.
  *
  * @example
+ * ```ts
  * const [count, setCount] = useState(0);
  *
- * const memoizedFn = useMemoizedFn(() => {
+ * const handleScroll = useMemoizedFn(() => {
  *   console.log(count);
- *   //          ^ Always logs the latest count value
+ *   //          ^ Always logs the latest count state
  * });
  *
  * useEffect(() => {
- *   memoizedFn();
+ *   window.addEventListener('scroll', handleScroll);
+ *   return () => window.removeEventListener('scroll', handleScroll);
  * }, []);
- * // ^ Never add memoizedFn to dependencies as it never changes
+ * // ^ Never add handleScroll to dependencies as it never changes
+ * ```
  */
 export function useMemoizedFn<T extends (this: any, ...args: any[]) => unknown>(
   fn: T,

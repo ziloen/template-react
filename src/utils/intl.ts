@@ -7,7 +7,7 @@
  * //    ^ "苹果、香蕉和樱桃"
  * ```
  */
-/*#__NO_SIDE_EFFECTS__*/
+/* @__NO_SIDE_EFFECTS__ */
 export function formatList(
   list: readonly string[],
   options: {
@@ -48,7 +48,7 @@ export function formatList(
  * //=> 'dans 2 mois'
  * ```
  */
-/*#__NO_SIDE_EFFECTS__*/
+/* @__NO_SIDE_EFFECTS__ */
 export function formatRelativeTime(
   date: string | number | Date,
   options: Intl.RelativeTimeFormatOptions & {
@@ -111,7 +111,7 @@ export function formatRelativeTime(
  * //    ^ "1小时30分钟"
  * ```
  */
-/*#__NO_SIDE_EFFECTS__*/
+/* @__NO_SIDE_EFFECTS__ */
 export function formatDuration(
   duration: Partial<Record<Intl.DurationFormatUnit, number>>,
   options: Intl.DurationFormatOptions & {
@@ -198,7 +198,7 @@ export function formatDuration(
  * //    ^ "Chinese (Simplified)"
  * ```
  */
-/*#__NO_SIDE_EFFECTS__*/
+/* @__NO_SIDE_EFFECTS__ */
 export function formatLanguageName<
   T extends Intl.DisplayNamesFallback = 'code',
 >(
